@@ -1,0 +1,81 @@
+[gd_scene load_steps=7 format=3 uid="uid://cewannyj0bmah"]
+
+[ext_resource type="Script" uid="uid://c7nlfe1srme0n" path="res://control.gd" id="1_pl8j0"]
+[ext_resource type="Texture2D" uid="uid://d4h0kwo2oxfrb" path="res://Images/Lusio_malo.png" id="2_pl8j0"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fq4ya"]
+texture = ExtResource("2_pl8j0")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l361p"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fq4ya"]
+bg_color = Color(0.45840496, 0.45840508, 0.4584049, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_83qn3"]
+bg_color = Color(0.41981313, 0.41981313, 0.41981304, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pl8j0")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_fq4ya")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -283.5
+offset_top = -64.0
+offset_right = 283.5
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1, 1.0072708)
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 42
+text = "¡Game Over Loser!"
+
+[node name="Button" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+theme_override_styles/normal = SubResource("StyleBoxFlat_l361p")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_fq4ya")
+theme_override_styles/hover = SubResource("StyleBoxFlat_83qn3")
+text = "Exit"
+
+[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]

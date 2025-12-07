@@ -1,0 +1,108 @@
+[gd_scene load_steps=7 format=3 uid="uid://xsth1fgflni8"]
+
+[ext_resource type="Texture2D" uid="uid://ca5ajukhu3mk" path="res://Images/Fondo_lusio.jpg" id="1_615wj"]
+[ext_resource type="Script" uid="uid://dafjqvw1eootm" path="res://menu_main.gd" id="1_vq1su"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vq1su"]
+texture = ExtResource("1_615wj")
+modulate_color = Color(0.89492244, 0.89492244, 0.8949224, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_beij1"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_615wj"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_615wj"]
+
+[node name="Control" type="Control"]
+layout_direction = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_vq1su")
+metadata/_edit_horizontal_guides_ = [-223.0]
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_vq1su")
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 667.0
+offset_right = 592.0
+offset_bottom = 702.0
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 25
+text = "Created by: Héctor, Víctor, Luisa, Felipe Murguía"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.125
+offset_top = -113.5
+offset_right = 220.125
+offset_bottom = 113.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 25
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 42
+text = "Escapa de Lusio"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+theme_override_styles/normal = SubResource("StyleBoxFlat_beij1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_beij1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_beij1")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_615wj")
+text = "Start Game
+"
+icon = SubResource("ViewportTexture_615wj")
+
+[node name="Button2" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+theme_override_styles/normal = SubResource("StyleBoxFlat_beij1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_beij1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_beij1")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_615wj")
+text = "Exit
+"
+icon = SubResource("ViewportTexture_615wj")
+
+[connection signal="pressed" from="VBoxContainer/Button" to="." method="_iniciarPartida"]
+[connection signal="pressed" from="VBoxContainer/Button2" to="." method="_salirPartida"]

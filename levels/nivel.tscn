@@ -1,0 +1,59 @@
+[gd_scene load_steps=8 format=3 uid="uid://cmanip87n4kyc"]
+
+[ext_resource type="Terrain3DMaterial" uid="uid://b2ssu1apbkwx4" path="res://levels/nivel_data/nivel_material.tres" id="1_vw0uq"]
+[ext_resource type="Terrain3DAssets" uid="uid://bd05hkshv4m78" path="res://levels/nivel_data/nivel_assets.tres" id="2_4siac"]
+[ext_resource type="PackedScene" uid="uid://ity5a3lfsyti" path="res://EnemigoAI.tscn" id="4_ued2g"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4siac"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_ued2g"]
+sky_material = SubResource("ProceduralSkyMaterial_4siac")
+
+[sub_resource type="Environment" id="Environment_51fq8"]
+background_mode = 2
+sky = SubResource("Sky_ued2g")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_4siac"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_51fq8")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.86602354, -0.43301603, 0.25000072, 0, 0.49999818, 0.86602646, -0.5000033, 0.7499993, -0.4330102, 0, 1.0817833, -0.046144605)
+light_color = Color(0, 0, 0.60784316, 1)
+light_energy = 1.219
+light_volumetric_fog_energy = 1.204
+light_angular_distance = 2.29
+light_specular = 0.389
+shadow_enabled = true
+
+[node name="EnemigoAi" parent="." instance=ExtResource("4_ued2g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7883682, 0.5300369, 1.62854)
+
+[node name="Player" parent="EnemigoAi" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2049768, 0)
+
+[node name="Enemigo" parent="EnemigoAi" index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92825603, 5.566387)
+
+[node name="NavigationRegion3D" parent="EnemigoAi" index="4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0058176517, -0.94064, -0.08862829)
+navigation_mesh = SubResource("NavigationMesh_4siac")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96468616, 0)
+
+[node name="Terrain3D" type="Terrain3D" parent="NavigationRegion3D"]
+data_directory = "res://levels/nivel_data"
+material = ExtResource("1_vw0uq")
+assets = ExtResource("2_4siac")
+top_level = true
+metadata/_edit_lock_ = true
+
+[editable path="EnemigoAi"]

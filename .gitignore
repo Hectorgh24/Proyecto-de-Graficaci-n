@@ -1,0 +1,25 @@
+# --- Godot 4 System (IMPORTANTE: Esto evita que se trabe) ---
+.godot/
+.import/
+export_presets.cfg
+
+# --- Carpetas de Exportación y Ejecutables (Que pesan mucho) ---
+Ejecutables_Proyecto/
+exported/
+builds/
+
+# --- Archivos Binarios Generados ---
+*.exe
+*.pck
+*.zip
+*.dll
+*.tmp
+
+# --- Basura de Sistemas Operativos ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# --- Carpetas temporales o de descarga que vi en tu árbol ---
+gdTree3D-*/
+godot-cpp/
